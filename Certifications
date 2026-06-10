@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Certifications – Matthieu Judez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --border: #e4e2db;
+    --text: #1a1917;
+    --muted: #7a7870;
+    --accent: #1a3a5c;
+
+    --osint:       #dbeafe; --osint-text:       #1e3a5f;
+    --compliance:  #dcfce7; --compliance-text:  #14532d;
+    --cyber:       #ede9fe; --cyber-text:       #3b0764;
+    --investigation: #fef3c7; --investigation-text: #713f12;
+    --strategy:    #fce7f3; --strategy-text:    #831843;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 0.6rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+  }
+
+  header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .header-contact {
+    margin-top: 1.2rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .header-contact a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.15s;
+  }
+  .header-contact a:hover { color: #fff; }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .filter-btn {
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  #search {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 6px 12px 6px 32px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    width: 200px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  #search:focus { border-color: var(--accent); }
+
+  /* ── Main ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .count-line {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    transform: translateY(-1px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-osint          { background: var(--osint);          color: var(--osint-text); }
+  .badge-compliance     { background: var(--compliance);     color: var(--compliance-text); }
+  .badge-cyber          { background: var(--cyber);          color: var(--cyber-text); }
+  .badge-investigation  { background: var(--investigation);  color: var(--investigation-text); }
+  .badge-strategy       { background: var(--strategy);       color: var(--strategy-text); }
+
+  .card-org {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── Empty state ── */
+  .empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--muted);
+    font-size: 14px;
+    display: none;
+  }
+  .empty.visible { display: block; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  footer a { color: var(--muted); }
+
+  /* ── Print / PDF ── */
+  @media print {
+    .toolbar { display: none; }
+    .card { break-inside: avoid; box-shadow: none; }
+    header { background: #fff; color: #000; }
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 600px) {
+    .toolbar { padding: 0.7rem 1rem; }
+    main { padding: 1.25rem 1rem; }
+    #search { width: 100%; }
+    .search-wrap { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Intelligence économique · Conformité · Investigation</p>
+  <h1>Matthieu Judez</h1>
+  <p>Répertoire de certifications professionnelles</p>
+  <div class="header-contact">
+    <a href="mailto:matthieu.judez@gmail.com">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      matthieu.judez@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/matthieu-judez" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-cat="all">Toutes</button>
+    <button class="filter-btn" data-cat="osint">OSINT</button>
+    <button class="filter-btn" data-cat="compliance">Compliance</button>
+    <button class="filter-btn" data-cat="cyber">Cybersécurité</button>
+    <button class="filter-btn" data-cat="investigation">Investigation</button>
+    <button class="filter-btn" data-cat="strategy">Stratégie</button>
+  </div>
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="search" id="search" placeholder="Rechercher…" />
+  </div>
+</div>
+
+<main>
+  <p class="count-line" id="count-line"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Aucune certification ne correspond à cette recherche.</div>
+</main>
+
+<footer>
+  <p>Matthieu Judez · <a href="mailto:matthieu.judez@gmail.com">matthieu.judez@gmail.com</a> · mis à jour juin 2026</p>
+</footer>
+
+<script>
+const CAT_LABEL = {
+  osint: 'OSINT',
+  compliance: 'Compliance',
+  cyber: 'Cybersécurité',
+  investigation: 'Investigation',
+  strategy: 'Stratégie'
+};
+
+const CERTS = [
+  {
+    title: 'Investigation numérique – niveau avancé',
+    org: 'AFP (Agence France-Presse)',
+    cat: 'investigation',
+    desc: 'Techniques avancées de vérification de sources, traçage numérique et fact-checking appliqués au journalisme d\'investigation.'
+  },
+  {
+    title: 'MOOC OSINT-FR',
+    org: 'OSINT-FR',
+    cat: 'osint',
+    desc: 'Fondamentaux des techniques de recherche en sources ouvertes : moteurs spécialisés, réseaux sociaux, métadonnées.'
+  },
+  {
+    title: 'Permis d\'Osinter',
+    org: 'Oscar Zulu',
+    cat: 'osint',
+    desc: 'Certification pratique aux méthodes OSINT : collecte, croisement et restitution de renseignement en sources ouvertes.'
+  },
+  {
+    title: 'OSINT & Anti-blanchiment (AML)',
+    org: 'Basel Institute on Governance',
+    cat: 'osint',
+    desc: 'Application des techniques OSINT à la lutte contre le blanchiment d\'argent et le financement du terrorisme.'
+  },
+  {
+    title: 'Création d\'un outil de due diligence',
+    org: 'Projet personnel',
+    cat: 'compliance',
+    desc: 'Développement d\'un outil propriétaire d\'analyse et de scoring tiers pour l\'évaluation des risques fournisseurs.'
+  },
+  {
+    title: 'CTF LABOSINT',
+    org: 'AEGE',
+    cat: 'osint',
+    desc: 'Capture The Flag OSINT – challenge compétitif d\'investigation en sources ouvertes organisé par l\'AEGE.'
+  },
+  {
+    title: 'Brain game "Taiwan 2040"',
+    org: 'IHEDN',
+    cat: 'strategy',
+    desc: 'Simulation géopolitique et exercice de prise de décision stratégique sous contrainte temporelle.'
+  },
+  {
+    title: 'MEDOT',
+    org: 'Pôle rayonnement de l\'armée de Terre',
+    cat: 'strategy',
+    desc: 'Module d\'entraînement à la décision opérationnelle et à la planification dans des environnements complexes.'
+  },
+  {
+    title: 'Social fundamentals',
+    org: 'DIGIMIND',
+    cat: 'cyber',
+    desc: 'Fondamentaux du social listening, de la veille e-réputation et de l\'analyse des médias sociaux.'
+  }
+];
+
+let activeFilter = 'all';
+let searchQuery = '';
+
+function icon(d) {
+  const icons = {
+    osint: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>',
+    compliance: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    cyber: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    investigation: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    strategy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  };
+  return icons[d] || '';
+}
+
+function render() {
+  const q = searchQuery.toLowerCase();
+  const filtered = CERTS.filter(c => {
+    const matchCat = activeFilter === 'all' || c.cat === activeFilter;
+    const matchSearch = !q || c.title.toLowerCase().includes(q) || c.org.toLowerCase().includes(q) || (c.desc && c.desc.toLowerCase().includes(q));
+    return matchCat && matchSearch;
+  });
+
+  const count = filtered.length;
+  document.getElementById('count-line').textContent =
+    count === 0 ? '' : count + ' certification' + (count > 1 ? 's' : '');
+
+  document.getElementById('empty').classList.toggle('visible', count === 0);
+
+  document.getElementById('grid').innerHTML = filtered.map(c => `
+    <article class="card">
+      <div class="card-top">
+        <span class="card-title">${c.title}</span>
+        <span class="badge badge-${c.cat}">${CAT_LABEL[c.cat]}</span>
+      </div>
+      <div class="card-org">${icon(c.cat)} ${c.org}</div>
+      ${c.desc ? `<p class="card-desc">${c.desc}</p>` : ''}
+    </article>
+  `).join('');
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  activeFilter = btn.dataset.cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
